@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gallegos Trailers | Control de Producción</title>
+
+<style>
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#0f172a;
+color:white;
+margin:0;
+}
+
+header{
+background:#111827;
+padding:20px;
+text-align:center;
+border-bottom:4px solid red;
+}
+
+header img{
+height:70px;
+}
+
+h1{
+margin:5px;
+font-size:40px;
+}
+
+h2{
+margin:5px;
+font-weight:normal;
+}
+
+#clock{
+font-size:22px;
+margin-top:10px;
+}
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+padding:30px;
+
+}
+
+.station{
+
+border-radius:15px;
+padding:25px;
+text-align:center;
+font-size:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.5);
+
+}
+
+.station h3{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.status{
+
+font-size:28px;
+padding:12px;
+border-radius:8px;
+margin-bottom:15px;
+font-weight:bold;
+
+}
+
+.red{
+background:#dc2626;
+}
+
+.orange{
+background:#f59e0b;
+}
+
+.green{
+background:#16a34a;
+}
+
+button{
+
+padding:10px 15px;
+border:none;
+margin:5px;
+border-radius:6px;
+font-size:14px;
+cursor:pointer;
+
+}
+
+.start{
+background:#f59e0b;
+color:white;
+}
+
+.finish{
+background:#16a34a;
+color:white;
+}
+
+.reset{
+background:#dc2626;
+color:white;
+}
+
+.time{
+font-size:16px;
+margin-top:5px;
+}
+
+footer{
+text-align:center;
+padding:15px;
+background:#111827;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+<img src="logo.png">
+
+<h1>GALLEGOS TRAILERS</h1>
+
+<h2>Control Visual de Producción | Área Habilitado</h2>
+
+<div id="clock"></div>
+
+<div>Departamento de Ingeniería de Procesos</div>
+
+</header>
+
+
+<div class="grid" id="grid"></div>
+
+
+<footer>
+
+Sistema de Producción tipo ANDON | Gallegos Trailers
+
+</footer>
+
+
+
+<script>
+
+const estaciones=[
+
+"PROGRAMACIÓN",
+"PANTÓGRAFO",
+"PULIDO DE LIENZOS",
+"SEAMER",
+"ROLADORA",
+"DOBLADORA",
+"ABOMBADORA",
+"CEJADORA",
+"ROLADORA DE PERFILES"
+
+];
+
+
+const grid=document.getElementById("grid");
+
+
+estaciones.forEach((nombre,i)=>{
+
+const card=document.createElement("div");
+
+card.className="station";
+
+card.innerHTML=`
+
+<h3>${nombre}</h3>
+
+<div id="status${i}" class="status red">NO INICIADO</div>
+
+<button class="start" onclick="iniciar(${i})">INICIAR</button>
+
+<button class="finish" onclick="terminar(${i})">TERMINAR</button>
+
+<button class="reset" onclick="reset(${i})">RESET</button>
+
+<div class="time" id="inicio${i}">Inicio: -</div>
+
+<div class="time" id="fin${i}">Fin: -</div>
+
+`;
+
+grid.appendChild(card);
+
+});
+
+
+function hora(){
+
+return new Date().toLocaleString();
+
+}
+
+
+function iniciar(i){
+
+let s=document.getElementById("status"+i);
+
+s.className="status orange";
+
+s.innerText="EN PROCESO";
+
+document.getElementById("inicio"+i).innerText="Inicio: "+hora();
+
+}
+
+
+function terminar(i){
+
+let s=document.getElementById("status"+i);
+
+s.className="status green";
+
+s.innerText="TERMINADO";
+
+document.getElementById("fin"+i).innerText="Fin: "+hora();
+
+}
+
+
+function reset(i){
+
+let s=document.getElementById("status"+i);
+
+s.className="status red";
+
+s.innerText="NO INICIADO";
+
+document.getElementById("inicio"+i).innerText="Inicio: -";
+
+document.getElementById("fin"+i).innerText="Fin: -";
+
+}
+
+
+
+function actualizarHora(){
+
+document.getElementById("clock").innerText=
+new Date().toLocaleString();
+
+}
+
+setInterval(actualizarHora,1000);
+
+</script>
+
+</body>
+
+</html>
